@@ -581,7 +581,7 @@ body.bible-reading .bible-chapter-title{font-size:1.5rem;font-weight:800;text-tr
  function copy(text){if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert('Texto copiado.')).catch(()=>prompt('Copia el texto:',text));}else prompt('Copia el texto:',text);}
  window.IDRM={share:share,copyText:copy,shareApk:function(){const url=new URL('./',location.href).href;if(navigator.share)navigator.share({title:'IDRM',url:url}).catch(e=>{if(e.name!=='AbortError')copy(url)});else copy(url);},exportNotes:function(text){const name='IDRM-'+(JSON.parse(text).format==='IDRM-respaldo'?'respaldo':'apuntes')+'.idrm';const file=new File([text],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).catch(e=>{if(e.name!=='AbortError')download(file,name)});}else download(file,name);},importNotes:function(){const input=document.createElement('input');input.type='file';input.accept='.idrm,.json,.bin,application/json,application/octet-stream';input.onchange=async()=>{const file=input.files[0];if(!file)return;if(file.size>20000000)return alert('Archivo demasiado grande.');try{receiveNotesBackup(await file.text())}catch(e){alert('No se pudo leer el archivo.')}};input.click();}};
  function download(file,name){const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
- if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(e=>console.error('Modo sin conexión',e));}
+ // La actualización se comprueba desde el script principal, una vez inicializada la interfaz.
 })();
 </script>
 <script>
@@ -598,7 +598,10 @@ function restoreSongList(){
   const q=document.getElementById('q');
   if(q){q.value=saved.query;renderList(saved.view==='index');}
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    window.scrollTo(0,saved.scrollY);
+    if(view!==saved.view||cat!==saved.cat)return;
+    const target=document.querySelector('#list [data-song-number="'+currentSong+'"]');
+    if(target){target.scrollIntoView({block:'center',behavior:'instant'});}
+    else window.scrollTo(0,saved.scrollY);
   }));
 }
 const songFontKeys98=['himnos','especiales','estribillos'].map(k=>'idrm_song_font_'+k);
@@ -687,7 +690,7 @@ function renderAlphabeticIndex(){
   }
   document.getElementById('list').innerHTML=[...groups].map(([letter,items])=>
     `<section class="alpha-group"><h3 class="alpha-heading">${letter}</h3>${items.map(s=>
-    `<button class="index-entry" onclick="openSong(${s.numero})"><span>${esc(s.titulo)}</span><strong>${s.numero}</strong></button>`
+    `<button class="index-entry" data-song-number="${s.numero}" onclick="openSong(${s.numero})"><span>${esc(s.titulo)}</span><strong>${s.numero}</strong></button>`
     ).join('')}</section>`).join('')||'<p>No se encontraron cantos.</p>';
 }
 function renderList(alpha){
@@ -695,7 +698,7 @@ function renderList(alpha){
   let items=(catalog[cat]||[]).slice().sort((a,b)=>a.numero-b.numero);
   const q=normalizeSearch(document.getElementById('q').value);
   items=items.filter(s=>matchesSong(s,q)&&(view!=='favorites'||isFav92(s.numero)));
-  document.getElementById('list').innerHTML=items.map(s=>`<button class="item song-list-entry" onclick="openSong(${s.numero})"><span class="num">${s.numero}.</span><span class="song-list-title">${esc(s.titulo)} ›</span></button>`).join('')||'<p>No se encontraron cantos.</p>';
+  document.getElementById('list').innerHTML=items.map(s=>`<button class="item song-list-entry" data-song-number="${s.numero}" onclick="openSong(${s.numero})"><span class="num">${s.numero}.</span><span class="song-list-title">${esc(s.titulo)} ›</span></button>`).join('')||'<p>No se encontraron cantos.</p>';
 }
 function renderLyrics(s){let v=letras[cat]?.[s.numero]?.estrofas;if(!v)return `<p class="hint center">No se pudo cargar la letra de este canto.</p>`;return v.map((b,i)=>`<section class="stanza" data-stanza="${i}"><div class="stanza-label">${esc(b.etiqueta)}</div>${esc(b.texto)}</section>`).join('')}
 function changeSongFont(step){songFont=Math.max(.8,Math.min(1.9,Math.round((songFont+step)*100)/100));try{localStorage.setItem('idrm_song_font_'+cat,String(songFont))}catch(e){}document.querySelectorAll('.song-content').forEach(el=>el.style.fontSize=songFont+'rem');requestAnimationFrame(updateSongNavSpace)}
@@ -872,7 +875,7 @@ function plan92(){view='plan92';document.body.classList.remove('reading','bible-
 function markDay92(i,v){let a=load92('idrm_plan92',[]).filter(x=>x!==i);if(v)a.push(i);save92('idrm_plan92',a);let y=window.scrollY;plan92();window.scrollTo(0,y)}
 const backupKeys92=['idrm_bible_notes_v1','idrm_favs92','idrm_marks92','idrm_last92','idrm_plan92','idrmBibleRecent','idrm_theme','idrm_song_font','bibleFont',...songFontKeys98];
 function installedVersion110(){return Number(window.IDRM?.installedVersion?.()||110)}
-function settings92(){view='settings92';document.body.classList.remove('home-screen','reading');$.innerHTML=bibleHeader('CONFIGURACIÓN','home()')+'<div class="update-settings"><button onclick="export92()">▣　Crear respaldo　›</button><button onclick="importNotes()">▣　Restaurar respaldo　›</button><p>IDRM Apple — Revisión 7 · Base Android 119</p></div>'}
+function settings92(){view='settings92';document.body.classList.remove('home-screen','reading');$.innerHTML=bibleHeader('CONFIGURACIÓN','home()')+'<div class="update-settings"><button onclick="export92()">▣　Crear respaldo　›</button><button onclick="importNotes()">▣　Restaurar respaldo　›</button><p>IDRM Apple — Revisión 8 · Base Android 119</p></div>'}
 function idrmUpdateEvent(type,message,number,notes){
  if(type==='available')window.idrmRequiredUpdate=true;
  const mandatory=!!window.idrmRequiredUpdate;
@@ -971,4 +974,31 @@ new MutationObserver(()=>{document.body.classList.toggle('bible-reading',view===
  });
 })();
 
+/* Apple R8: update automatically at a safe screen, without touching personal storage. */
+(function(){
+ if(!('serviceWorker' in navigator))return;
+ let registration, pending=false, reloading=false, checking=false;
+ let controller=navigator.serviceWorker.controller;
+ function refreshWhenSafe(){
+   if(!pending||reloading||document.visibilityState==='hidden'||view!=='home'||draft112)return;
+   if(document.querySelector('#idrm-confirm,#minister-contact-overlay,#dialog112'))return;
+   reloading=true;location.reload();
+ }
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+   const next=navigator.serviceWorker.controller;
+   if(controller&&next&&next!==controller)pending=true;
+   controller=next;refreshWhenSafe();
+ });
+ async function check(){
+   if(checking||!navigator.onLine)return;
+   checking=true;
+   try{registration=registration||await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});await registration.update();}
+   catch(e){console.warn('IDRM: actualización pendiente',e)}finally{checking=false;}
+   refreshWhenSafe();
+ }
+ new MutationObserver(refreshWhenSafe).observe(document.body,{childList:true,subtree:true});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){check();refreshWhenSafe();}});
+ window.addEventListener('pageshow',check);window.addEventListener('online',check);
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{registration=r;check()}).catch(e=>console.warn('IDRM sin conexión',e));
+})();
 </script></body></html>
