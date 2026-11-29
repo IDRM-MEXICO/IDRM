@@ -936,52 +936,25 @@ new MutationObserver(()=>{document.body.classList.toggle('bible-reading',view===
  function syncBack(){if(view==='home')return;const h=app.querySelector('.bible-header,.song-category-header,.song-reading-header,.notes-header');if(!h||h.querySelector('.apple-back'))return;const b=document.createElement('button');b.className='apple-back';b.type='button';b.textContent='‹';b.setAttribute('aria-label','Atrás');b.onclick=()=>idrmBack();h.prepend(b);}
  new MutationObserver(syncBack).observe(app,{childList:true,subtree:true});
 })();
-/* Apple R5: one history entry per actual screen or dialog. */
+/* Apple R11: unified semantic back and browser history. */
 (function(){
- const key='idrmRouteR5', session=Date.now().toString(36);
- const overlays=['locator-choice','bible-locator','idrm-confirm','minister-contact-overlay','bible-action-overlay','dialog112'];
- function route(){
-   let r=view;
-   if(['category','index','favorites','song'].includes(view))r+=':'+cat;
-   if(view==='bible-testament')r+=':'+document.querySelector('.bible-header h2')?.textContent;
-   if(['bible-book','bible-verse-menu','bible-read'].includes(view))r+=':'+bibleBook;
-   if(['bible-verse-menu','bible-read'].includes(view))r+=':'+bibleChapter;
-   return r+overlays.filter(id=>document.getElementById(id)).map(id=>'|'+id).join('');
- }
- let stack=[route()], pos=0, pending=false, handling=false;
- function write(replace){try{history[replace?'replaceState':'pushState']({[key]:session,pos,route:stack[pos]},'',location.href)}catch(e){console.warn('IDRM historial',e)}}
+ const key='idrmRouteR11', session=Date.now().toString(36);
+ const overlays=['bible-locator','locator-choice','idrm-confirm','minister-contact-overlay','bible-action-overlay','dialog112'];
+ function route(){let r=view;if(['category','index','favorites','song'].includes(view))r+=':'+cat;if(view==='bible-testament')r+=':'+document.querySelector('.bible-header h2')?.textContent;if(['bible-book','bible-verse-menu','bible-read'].includes(view))r+=':'+bibleBook;if(['bible-verse-menu','bible-read'].includes(view))r+=':'+bibleChapter;return r+overlays.filter(id=>document.getElementById(id)).map(id=>'|'+id).join('');}
+ const semanticBack=idrmBack;let stack=[route()], depth=0, busy=false, timer;
+ function write(replace){try{history[replace?'replaceState':'pushState']({[key]:session,depth},'',location.href)}catch(e){console.warn('IDRM historial',e)}}
  write(true);
- function sync(){
-   if(pending||handling)return;
-   const r=route();if(r===stack[pos])return;
-   const earlier=stack.lastIndexOf(r,pos-1);
-   if(earlier>=0){pending=true;history.go(earlier-pos);return;}
-   // Changing chapter in reading or song in reading is not a new menu.
-   if(!r.includes('|')&&!stack[pos].includes('|')&&r.startsWith('bible-read:')&&stack[pos].startsWith('bible-read:')){stack[pos]=r;write(true);return;}
-   stack=stack.slice(0,pos+1);stack.push(r);pos++;write(false);
- }
- function closeOrBack(){
-   for(const id of overlays){const el=document.getElementById(id);if(!el)continue;idrmBack();return;}
-   if(view!=='home')idrmBack();
- }
+ function sync(){if(busy)return;const next=route(),old=stack[depth];if(next===old)return;
+ const reading=next.startsWith('bible-read:')&&old.startsWith('bible-read:')&&!next.includes('|')&&!old.includes('|');
+ if(reading){stack[depth]=next;write(true);return;}
+ if(depth>0&&next===stack[depth-1]){stack[depth]=next;write(true);return;}
+ stack=stack.slice(0,depth+1);stack.push(next);depth++;write(false);}
+ function back(){if(busy)return;busy=true;try{semanticBack();}finally{const next=route();if(depth>0&&next===stack[depth-1]){stack[depth]=next;write(true);}else{stack[depth]=next;write(true);}busy=false;}}
+ function finishPop(e){clearTimeout(timer);busy=false;const st=e.state;const old=depth;if(st&&st[key]===session&&st.depth>old){write(true);return;}
+ depth=st&&st[key]===session?Math.max(0,st.depth):0;busy=true;try{semanticBack();}finally{const next=route();stack=stack.slice(0,depth+1);stack[depth]=next;write(true);if(next!=='home'&&depth===0){stack.push(next);depth++;write(false);}busy=false;if(songListRestore)requestAnimationFrame(alignSongList);}}
+ idrmBack=function(){if(busy)return;if(depth>0){busy=true;history.back();timer=setTimeout(()=>{busy=false;back()},500);}else back();};window.idrmBack=idrmBack;
  new MutationObserver(sync).observe(document.body,{childList:true,subtree:true});
- window.addEventListener('popstate',e=>{
-   const st=e.state;
-   if(!st||st[key]!==session){pending=false;return;}
-   const wasPending=pending;pending=false;handling=true;
-   try{
-     const old=pos;pos=st.pos;
-     if(!wasPending && pos<old)closeOrBack();
-     // Forward navigation is not a request to reopen a dismissed dialog.
-     // Keep the current rendered screen and its state consistent.
-     stack=stack.slice(0,pos+1);stack[pos]=route();write(true);
-     // A cancelled note exit or a different semantic parent needs a real
-     // entry so the next Back still has a destination inside IDRM.
-     if(!wasPending && pos<old && stack[pos]!==st.route){
-       stack[pos]=st.route;write(true);stack.push(route());pos++;write(false);
-     }
-   }finally{handling=false;try{history.scrollRestoration="manual"}catch(e){};if(songListRestore)requestAnimationFrame(alignSongList);}
- });
+ window.addEventListener('popstate',finishPop);
 })();
 
 /* Apple R8: update automatically at a safe screen, without touching personal storage. */
