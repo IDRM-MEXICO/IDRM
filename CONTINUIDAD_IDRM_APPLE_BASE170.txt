@@ -1,0 +1,3 @@
+IDRM REV170 — Apple
+Base: REV169. Corrección exclusiva del himno 24, INCANSABLES COMPAÑEROS: en el coro, «Yo voy Jesús llevando su cruz» pasa a «Yo voy a Jesús llevando su cruz». Se mantienen el resto de la letra, todos los demás cantos, Biblia, diseños, funciones y preferencias.
+Caché PWA idrm-pwa-base170 para actualizar los datos. Para actualizar sobre REV169 publicada basta sustituir letras_completas.json y sw.js en la raíz del repositorio. Pendiente publicación y prueba en Safari.
