@@ -1,0 +1,4 @@
+IDRM REV169 — Apple
+Base: REV168. Solo bordes y barras del modo claro de Santa Biblia. Rosa de menú #ECD5E1; lectura y textos temáticos #EAD7E2; localizador #EFDEE8. Se conserva el color anterior fuera de las vistas bíblicas y en modo oscuro. Se mantiene el contenido, imágenes, botones, navegación y datos.
+Android: usa color del perfil bíblico para el fondo nativo de los márgenes de sistema y barras; iconos oscuros. Apple: área segura HTML y theme-color dinámico; Safari/iOS pueden controlar el color de su interfaz y no se garantiza que adopten el color de la página. No se altera el manifest ni el estilo global de la barra iOS.
+APK: IDRM MIN. ELIMELETH L.C.apk. Pendiente compilación y comprobación física de las barras Android / Safari y publicación de Apple.

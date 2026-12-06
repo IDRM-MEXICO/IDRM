@@ -1,0 +1,4 @@
+IDRM — Revisión 163 (Apple)
+Base 162.
+Solo tema claro: velos de ventanas emergentes rosa empolvado translúcido, paneles rosa perla mate, localizador y selectores, acciones de apuntes y diálogos bíblicos. Contraste ciruela; selección rosa más profunda. Sin cambios al modo oscuro, imágenes, textos ni funciones. Se conserva el cierre y navegación del localizador REV162.
+Pendiente: prueba en dispositivo físico. Publicar en GitHub Pages, comprobar Safari y caché offline. Caché idrm-pwa-base163.

@@ -1,0 +1,3 @@
+IDRM REV168 — Apple
+Base: REV167. Adaptación visual a referencia aprobada: negro puro, amarillo #FFC338, botones grafito, selección amarilla, referencias y encabezados centrados. Se conservan los recursos originales, textos, lógica, modo rosa y módulos ajenos a Biblia. La referencia es una maqueta y la adaptación no es idéntica píxel a píxel.
+APK: IDRM MIN. ELIMELETH L.C.apk. Pendiente compilación Android y publicación/prueba Safari.

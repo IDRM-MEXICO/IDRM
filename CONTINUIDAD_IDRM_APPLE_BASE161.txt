@@ -1,0 +1,11 @@
+IDRM REV161 — Fondo negro puro aprobado
+
+Base: revisión 160.
+- Modo oscuro: fondo #000000 en lectura bíblica, selección de capítulos y versículos, ambas páginas Iglesia de Dios y Paz a Vosotros.
+- Texto marfil, encabezados y referencias bronce; botones neutros, sin brillo azul ni imágenes detrás de los textos.
+- Se reutilizó exactamente el CSS de la vista previa aprobada.
+- Se conserva el modo claro rosa, la portada Premium, los demás menús, datos JSON, imágenes y funciones.
+
+Validación: seis pantallas por plataforma renderizadas en Chromium con CSS/JS locales incrustados, datos reales y almacenamiento simulado. Fondo del cuerpo y contenido rgb(0,0,0); sin desbordamiento horizontal ni errores JS. Verificación adicional del degradado de portada y cambio a modo claro.
+
+Apple: caché idrm-pwa-base161; enlace CSS rev=161. Las claves de almacenamiento y el manifiesto no cambian. Publicar todos los archivos de la raíz del ZIP en https://github.com/idrm-mexico/IDRM en un solo commit. Conservar la misma dirección https://idrm-mexico.github.io/IDRM/ y no desinstalar la PWA. Se recomienda respaldo previo. Pendientes: publicación, instalación Safari, caché y prueba offline. No publicado desde aquí.

@@ -1,0 +1,4 @@
+IDRM — Revisión 164 (Apple)
+Base 163.
+Ajuste exclusivo de tono en ventanas emergentes del modo claro: velo rgba(196,166,183,.74), panel #efdee8, controles #ead5e1 y selección #e3bfd3. Conserva contraste ciruela, funciones, imágenes, fondos de lectura y modo oscuro.
+Pendiente: prueba en dispositivo físico. Publicar en GitHub Pages, comprobar Safari y caché offline. Caché idrm-pwa-base164.

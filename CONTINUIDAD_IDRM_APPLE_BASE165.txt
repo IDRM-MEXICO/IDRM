@@ -1,0 +1,4 @@
+IDRM — Revisión 165 (Apple PWA)
+Base 164.
+Modo claro: adaptación de la referencia visual rosa aprobada mediante paleta rosa mate, fondos y transparencias progresivas reales en las ocho ilustraciones florales. Conserva tamaños de recursos (3840 px de ancho) y controles reales. Citas de apuntes en rosa intenso #a21b60 en el editor y lectura de apuntes guardados, conservando la interacción. Iglesia de Dios (dos páginas) y Paz a Vosotros: títulos/referencias #941650, cuerpo rosa profundo #702044, fondo mate #ead7e2. Modo oscuro, datos y JS de funciones sin cambios. No es una reproducción pixel a pixel de una maqueta generada; se adapta a la UI existente.
+Pendiente: verificación en dispositivo físico. Apple: publicar en GitHub, comprobar Safari y caché. Android: compilar en Android Studio. APK: IDRM MIN. ELIMELETH L.C.apk.

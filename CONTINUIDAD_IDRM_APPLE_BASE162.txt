@@ -1,0 +1,6 @@
+IDRM — Revisión 162 (Apple)
+Base: revisión 161.
+Cambios: fondos base negros #000000 en modo oscuro, paneles neutros y detalles bronce; recursos gráficos y portada intactos. Se elimina la aplicación indiscriminada del fondo de botones de lectura al localizador; pestañas activas con contraste, listas de selección negras, botón de cierre accesible, desplazamiento de listas y capas del localizador independientes. El modo claro conserva sus colores; el localizador incorpora el botón de cierre también en ese modo.
+Pruebas en Chromium con HTML, CSS y datos reales del proyecto (fetch y almacenamiento local simulados): localizador desde lectura, selección Nuevo Testamento > Juan > 3 > 16, acceso rápido, apertura, historial y cierre, en ambos temas y plataformas; comprobación de fondo negro en diez pantallas y ausencia de desbordamiento horizontal. Sin errores JS en estas pruebas.
+Sin cambios al texto bíblico ni himnos, ni a imágenes o claves de almacenamiento.
+Pendiente: publicar archivos en la raíz de GitHub Pages y probar en Safari/iPhone, incluida la caché sin conexión. Se incrementó la caché a idrm-pwa-base162.

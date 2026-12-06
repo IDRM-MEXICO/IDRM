@@ -1,0 +1,4 @@
+IDRM REV166 — Apple PWA
+Base 165.
+Restauración del estilo original general, Himnario, Cantos Especiales y Estribillero: se eliminan reglas globales de REV162, manteniendo su alcance bíblico. Localizador claro: fondo rosa mate #efdee8 y selectores #e8d2df. Tema oscuro bíblico: marfil #f4f0e8 y bronce vivo #f3c477, sin resplandor ni cambios de fondo. Incluye Iglesia de Dios y Paz a Vosotros. No se alteran datos, funciones, imágenes ni claves de almacenamiento.
+Pendiente: prueba en dispositivos físicos; Android compilar en Android Studio; Apple publicar en GitHub y probar Safari. APK: IDRM MIN. ELIMELETH L.C.apk.

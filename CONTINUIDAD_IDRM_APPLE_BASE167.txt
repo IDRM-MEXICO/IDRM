@@ -1,0 +1,3 @@
+IDRM REV167 — Apple
+Base: REV166 restaurada. Cambio exclusivo: letras antes doradas del modo oscuro de Santa Biblia, incluyendo citas de Apuntes, títulos, referencias, números y opciones activas del localizador; amarillo #FFC338 según referencia aprobada. Se conservan textos marfil, iconos, bordes, fondos, distribución, todas las imágenes (incluyendo título incorporado en la portada), funciones, modo rosa, menú general y cantos. No se cambian variables de color compartidas. Iglesia de Dios y Paz a Vosotros incluidos. Se actualiza versión/caché.
+APK: IDRM MIN. ELIMELETH L.C.apk. Apple: publicar en GitHub; pendiente prueba física Android/Safari.
