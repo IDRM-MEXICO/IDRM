@@ -1,0 +1,2 @@
+IDRM Apple — Base Android 178
+Base Apple 170 conservada. Integración de index.html Android 178 con adaptaciones Apple originales: navegación, áreas seguras, compartir y respaldo. Zoom adaptativo por estrofa, sin zoom individual por himno; búsqueda desde apuntes, marcado y retorno al buscador. Caché PWA base178. Pruebas: sintaxis JS; pendiente Safari/iPhone físico y publicación. El teclado depende de Safari.
