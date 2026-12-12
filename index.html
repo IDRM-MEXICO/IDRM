@@ -578,12 +578,16 @@ function rememberSongList(){
   savedSongList={cat,view,query:q?q.value:'',scrollY:window.scrollY||document.documentElement.scrollTop||0};
 }
 function restoreSongList(){
-  const saved=savedSongList;
-  if(!saved||saved.cat!==cat)return;
+  const saved=savedSongList, target=currentSong, category=cat, listView=view;
   const q=document.getElementById('q');
-  if(q){q.value=saved.query;renderList(saved.view==='index');}
+  if(saved&&saved.cat===cat&&saved.view===view&&q){q.value=saved.query;renderList(view==='index');}
+  const find=()=>document.querySelector(`#list button[onclick="openSong(${target})"]`);
+  if(!find()&&q&&q.value){q.value='';renderList(view==='index');}
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    window.scrollTo(0,saved.scrollY);
+    if(view!==listView||cat!==category||currentSong!==target)return;
+    const entry=find();
+    if(entry)entry.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+    else if(saved&&saved.cat===cat&&saved.view===view)window.scrollTo(0,saved.scrollY);
   }));
 }
 const songFontKeys98=['himnos','especiales','estribillos'].map(k=>'idrm_song_font_'+k);

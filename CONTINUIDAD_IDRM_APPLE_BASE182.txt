@@ -1,0 +1,1 @@
+REV182 Apple, base REV181 validada por usuario. Lista de cantos: centra el canto actual al volver, incluso tras anterior/siguiente; conserva filtro si incluye el canto, si no lo limpia. Aplica a índice numérico, alfabético y favoritos. Navegación REV181, CSS, letras, zoom y Android intactos. Caché 182. Pendiente prueba física.
