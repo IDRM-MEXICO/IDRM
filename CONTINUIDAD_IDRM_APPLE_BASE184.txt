@@ -1,0 +1,1 @@
+REV184, base 183. Buscador bíblico: prefijos, equivalencias locales limitadas, plural, distancia de edición 1, prioridad exacta, búsqueda diferida 350 ms y citas con espacios. Frase exacta conserva literalidad. Sin cambios CSS, textos ni navegación. Pendiente prueba física.
