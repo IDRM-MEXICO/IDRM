@@ -1,0 +1,1 @@
+REV180 Apple, base REV179. Reserva de ocho entradas de historial renovable; retroceso visible y popstate usan idrmBack de Android. Inicio protegido salvo ventanas abiertas. Sin cambios en HTML, estilos, letras o almacenamiento. Caché y versión 180. Safari físico pendiente; el navegador puede omitir entradas de historial o cerrar la PWA por gestos del sistema.

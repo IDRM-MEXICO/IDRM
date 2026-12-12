@@ -8,14 +8,21 @@
  // Keep a sentinel above the original page, independent of the current view.
  // Re-arm synchronously before semantic navigation, including same-view dialogs.
  const back=idrmBack;
- const marker='idrm179Guard';
- function arm(){try{if(history.state?.[marker]!==true)history.pushState({[marker]:true},'',location.href)}catch(e){console.warn('IDRM: historial no disponible',e)}}
- // A trusted interaction also establishes the guard on Safari installations.
+ // A bounded reserve is replenished on every real interaction and popstate.
+ // Use the same semantic handler for the visible arrow and browser back.
+ const marker='idrm180Guard', reserve=8;
+ function arm(){try{
+   let depth=Number(history.state?.[marker])||0;
+   if(depth<0||depth>reserve)depth=0;
+   for(let i=depth+1;i<=reserve;i++)history.pushState({[marker]:i},'',location.href);
+ }catch(e){console.warn('IDRM: historial no disponible',e)}}
+ function semanticBack(){arm();if(view==='home'&&!document.querySelector('#update106,#idrm-dialog142,#idrm-confirm,#minister-contact-overlay,#dialog112,#bible-action-overlay,#bible-locator,#locator-choice'))return;back();}
+ window.idrmBack=semanticBack;
  document.addEventListener('click',arm,true);
- document.addEventListener('touchstart',arm,{capture:true,passive:true});
- new MutationObserver(arm).observe(app,{childList:true});
+ document.addEventListener('touchend',arm,{capture:true,passive:true});
+ document.addEventListener('keydown',arm,true);
  window.addEventListener('pageshow',arm);
- window.addEventListener('popstate',()=>{arm();back()});
+ window.addEventListener('popstate',semanticBack);
  arm();
  if(!('serviceWorker' in navigator))return;
  let previous=navigator.serviceWorker.controller,pending=false,reloading=false,registration;
