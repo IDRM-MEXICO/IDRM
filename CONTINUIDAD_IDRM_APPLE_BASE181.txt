@@ -1,0 +1,1 @@
+REV181 — Base Apple REV180. Navegación PWA: entradas reales por transición, retroceso semántico existente, sincronización de flecha y popstate, guardado de notas al ocultar. Sin cambios de HTML, CSS, contenido ni Android nativo. Home/gestos reservados no interceptables; restauración tras cierre por sistema no implementada. Pruebas físicas pendientes.
