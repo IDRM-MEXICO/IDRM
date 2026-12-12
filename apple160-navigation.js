@@ -5,11 +5,18 @@
  new MutationObserver(syncBack).observe(app,{childList:true,subtree:true});syncBack();
  // Maintain a browser history entry while inside the app. The actual semantic
  // back handler from Android knows about drafts, search, overlays and reading.
- const back=idrmBack;let routeKey='',armed=false;
- function key(){return [view,view==='category'||view==='song'||view==='index'?cat:'',view==='bible-book'?bibleBook:''].join(':')}
- function sync(){const k=key();if(k===routeKey)return;routeKey=k;if(view!=='home'&&!armed){try{history.pushState({idrm160:true},'',location.href);armed=true}catch(e){}}}
- new MutationObserver(sync).observe(app,{childList:true});sync();
- window.addEventListener('popstate',()=>{armed=false;if(view!=='home'||document.querySelector('.bible-action-overlay')){back();routeKey='';sync()}});
+ // Keep a sentinel above the original page, independent of the current view.
+ // Re-arm synchronously before semantic navigation, including same-view dialogs.
+ const back=idrmBack;
+ const marker='idrm179Guard';
+ function arm(){try{if(history.state?.[marker]!==true)history.pushState({[marker]:true},'',location.href)}catch(e){console.warn('IDRM: historial no disponible',e)}}
+ // A trusted interaction also establishes the guard on Safari installations.
+ document.addEventListener('click',arm,true);
+ document.addEventListener('touchstart',arm,{capture:true,passive:true});
+ new MutationObserver(arm).observe(app,{childList:true});
+ window.addEventListener('pageshow',arm);
+ window.addEventListener('popstate',()=>{arm();back()});
+ arm();
  if(!('serviceWorker' in navigator))return;
  let previous=navigator.serviceWorker.controller,pending=false,reloading=false,registration;
  function safe(){if(!pending||reloading||document.hidden||view!=='home'||draft112||document.querySelector('.bible-action-overlay,#update106'))return;reloading=true;location.reload()}

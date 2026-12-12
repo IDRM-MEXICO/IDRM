@@ -1,0 +1,1 @@
+REV179 Apple exclusivamente. Base REV178. Historial protegido mediante entrada centinela rearmada antes de cada retroceso; mismo controlador idrmBack de Android. Protección también en inicio y diálogos sin cambio de vista. Sin cambios de HTML, CSS, letras ni datos. Caché y versión 179. Pendiente prueba física Safari/PWA; el navegador puede imponer límites al historial.
