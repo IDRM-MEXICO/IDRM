@@ -8,6 +8,7 @@
  const signature=()=>JSON.stringify([view,view==='song'||view==='category'||view==='index'||view==='favorites'?cat:null,view==='bible-read'||view==='bible-book'||view==='bible-verse-menu'?bibleBook:null,view==='bible-read'?bibleChapter:null,overlayIds.filter(id=>document.getElementById(id))]);
  let stack=[signature()], index=0, active=false, navPending=false, handling=false;
  function write(push,i){try{history[push?'pushState':'replaceState']({...history.state,[key]:i},'',location.href);return true}catch(e){return false}}
+ if('scrollRestoration' in history)history.scrollRestoration='manual';
  write(false,0);
  function activate(){if(active)return;active=true; // one root entry, made after a genuine user action
    if(write(true,1)){stack.push(signature());index=1;}}

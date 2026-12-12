@@ -1,0 +1,1 @@
+REV183: desactivar restauración automática del scroll del navegador para respetar la posición del canto calculada por REV182. Sin cambios de diseño ni controlador semántico. Pendiente prueba física.
