@@ -33,10 +33,12 @@
  function save(){try{autosave118()}catch(e){console.warn('IDRM: guardado pendiente',e)}}
  document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});window.addEventListener('pagehide',save);
  if(!('serviceWorker' in navigator))return;
- let previous=navigator.serviceWorker.controller,pending=false,reloading=false,registration;
- function safe(){if(!pending||reloading||document.hidden||view!=='home'||draft112||document.querySelector('.bible-action-overlay,#update106'))return;reloading=true;location.reload()}
- navigator.serviceWorker.addEventListener('controllerchange',()=>{const next=navigator.serviceWorker.controller;if(previous&&next&&next!==previous)pending=true;previous=next;safe()});
+ const VERSION=185;
+ let pending=false,reloading=false,registration,checking=false;
+ function safe(){if(!pending||reloading||document.hidden||view!=='home'||document.querySelector('.bible-action-overlay,#update106,#idrm-dialog142,#idrm-confirm'))return;save();reloading=true;location.reload()}
+ function inspect(){const controller=navigator.serviceWorker.controller;if(!controller)return;const channel=new MessageChannel();const timer=setTimeout(()=>channel.port1.close(),3000);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();if(Number(e.data?.version)>VERSION){pending=true;safe()}};controller.postMessage({type:'IDRM_VERSION'},[channel.port2]);}
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{pending=true;safe();inspect()});
  new MutationObserver(safe).observe(document.body,{childList:true,subtree:true});
- async function check(){if(!navigator.onLine)return;try{registration=registration||await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});await registration.update()}catch(e){console.warn('IDRM: actualización pendiente',e)}safe()}
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});window.addEventListener('pageshow',check);window.addEventListener('online',check);check();
+ async function check(){if(checking||!navigator.onLine)return;checking=true;try{registration=registration||await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});await registration.update();inspect()}catch(e){console.warn('IDRM: actualización pendiente',e)}finally{checking=false;safe()}}
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});window.addEventListener('pageshow',check);window.addEventListener('online',check);window.addEventListener('focus',check);setInterval(()=>{if(!document.hidden)check()},60000);check();
 })();
