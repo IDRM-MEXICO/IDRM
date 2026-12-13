@@ -1,0 +1,1 @@
+Copiar cita y enviar cita al apunte activo sin abandonar la lectura. Inserción en posición guardada sin borrar contenido, salto de línea y guardado inmediato. Sin cambios en textos, CSS, imágenes, navegación ni zoom. Pendiente prueba física.

@@ -33,7 +33,7 @@
  function save(){try{autosave118()}catch(e){console.warn('IDRM: guardado pendiente',e)}}
  document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});window.addEventListener('pagehide',save);
  if(!('serviceWorker' in navigator))return;
- const VERSION=185;
+ const VERSION=186;
  let pending=false,reloading=false,registration,checking=false;
  function safe(){if(!pending||reloading||document.hidden||view!=='home'||document.querySelector('.bible-action-overlay,#update106,#idrm-dialog142,#idrm-confirm'))return;save();reloading=true;location.reload()}
  function inspect(){const controller=navigator.serviceWorker.controller;if(!controller)return;const channel=new MessageChannel();const timer=setTimeout(()=>channel.port1.close(),3000);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();if(Number(e.data?.version)>VERSION){pending=true;safe()}};controller.postMessage({type:'IDRM_VERSION'},[channel.port2]);}
